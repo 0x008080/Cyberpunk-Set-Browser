@@ -30,7 +30,7 @@ function App() {
             src={`${import.meta.env.BASE_URL}images/Logo_Cyberpunk_TCG_Logo_Full_Yellow.png`}
             alt="Cyberpunk TCG"
           />
-          <span className="brand-tag">Every set, every card</span>
+          <span className="brand-tag">Every retail set &amp; expansion</span>
         </a>
         <nav className="header-links">
           <a className="header-link" href={PORTFOLIO_URL}>
