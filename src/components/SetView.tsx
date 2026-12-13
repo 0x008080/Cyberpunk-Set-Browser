@@ -46,8 +46,8 @@ export function SetView({ set, cards }: { set: Expansion; cards: Card[] }) {
       {shown.length ? (
         <ul className="card-grid">
           {shown.map((card) => (
-            <li key={card.id}>
-              <a className="card-tile" href={href({ view: 'set', setId: set.id, cardId: card.id })}>
+            <li key={card.id} className="glow-on-hover">
+              <a className="card-tile panel" href={href({ view: 'set', setId: set.id, cardId: card.id })}>
                 <CardArt card={card} />
                 <span className="card-tile-name">{card.name}</span>
                 <span className="card-tile-meta">

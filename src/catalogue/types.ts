@@ -7,6 +7,7 @@ export type Expansion = {
   code: string // short set code shown on cards, e.g. "PH1"
   releaseDate: string // ISO date, YYYY-MM-DD
   cardCount: number
+  logo?: string // path inside public/, e.g. "images/foo.png"
 }
 
 export type Card = {

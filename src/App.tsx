@@ -25,7 +25,11 @@ function App() {
     <>
       <header className="site-header">
         <a className="brand" href={href({ view: 'sets' })}>
-          <span className="brand-name">Set Browser</span>
+          <img
+            className="brand-logo"
+            src={`${import.meta.env.BASE_URL}images/Logo_Cyberpunk_TCG_Logo_Full_Yellow.png`}
+            alt="Cyberpunk TCG"
+          />
           <span className="brand-tag">Every set, every card</span>
         </a>
         <nav className="header-links">

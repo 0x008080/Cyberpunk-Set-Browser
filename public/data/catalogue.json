@@ -7,7 +7,8 @@
       "name": "Placeholder Set One",
       "code": "PH1",
       "releaseDate": "2026-01-16",
-      "cardCount": 30
+      "cardCount": 30,
+      "logo": "images/Logo_Welcome_to_Night_City_Logo.png"
     },
     {
       "id": "PH2",

@@ -4,7 +4,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const SETS = [
-  { code: 'PH1', name: 'Placeholder Set One', releaseDate: '2026-01-16', size: 30 },
+  { code: 'PH1', name: 'Placeholder Set One', releaseDate: '2026-01-16', size: 30, logo: 'images/Logo_Welcome_to_Night_City_Logo.png' },
   { code: 'PH2', name: 'Placeholder Set Two', releaseDate: '2026-05-08', size: 24 },
   { code: 'PH3', name: 'Placeholder Set Three', releaseDate: '2026-10-02', size: 18 },
 ]
@@ -27,7 +27,14 @@ const pick = (list) => list[Math.floor(random() * list.length)]
 const expansions = []
 const cards = []
 for (const set of SETS) {
-  expansions.push({ id: set.code, name: set.name, code: set.code, releaseDate: set.releaseDate, cardCount: set.size })
+  expansions.push({
+    id: set.code,
+    name: set.name,
+    code: set.code,
+    releaseDate: set.releaseDate,
+    cardCount: set.size,
+    ...(set.logo && { logo: set.logo }),
+  })
   for (let i = 1; i <= set.size; i++) {
     const number = String(i).padStart(3, '0')
     const type = pick(TYPES)
