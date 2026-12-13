@@ -1,0 +1,566 @@
+/* Palette, fonts and starfield shared with the Beyond Bytecode portfolio. */
+:root {
+  --text: #b4b8c2;
+  --text-h: #f3f4f6;
+  --muted: #8b90a0;
+  --bg: #14151a;
+  --surface: #1d1e25;
+  --border: #2e303a;
+  --accent: #b482ed;
+  --accent-bg: rgba(180, 130, 237, 0.15);
+  --header-bg: rgba(20, 21, 26, 0.8);
+  --danger: #f28b82;
+  --star: #fff;
+  --star-accent: #b482ed;
+  --streak: rgba(255, 255, 255, 0.16);
+  --star-angle: 30deg;
+  --glow: color-mix(in srgb, var(--accent) 30%, transparent);
+
+  --sans: 'Inter Variable', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --brand: 'Syne Variable', var(--display);
+  --mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
+
+  font: 16px/1.6 var(--sans);
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Starfield: two fixed layers of tiny dots behind everything. Each layer is a
+   repeating tile of radial-gradient "stars"; the tiles use different sizes so
+   the repetition is hard to spot. Each layer is rotated by --star-angle and
+   drifts "up" in its own rotated frame by exactly one tile, then loops, so the
+   stars travel diagonally with their streaks trailing behind them (transform
+   only, so it's cheap). The layers are oversized so the rotated tiles still
+   cover the whole viewport. The near layer also twinkles. */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50% -50% calc(-50% - var(--tile));
+  z-index: -1;
+  transform: rotate(var(--star-angle));
+  pointer-events: none;
+  background-size: var(--tile) var(--tile);
+  animation: star-drift var(--drift) linear infinite;
+}
+
+/* Far layer: many small, dim stars, slow. */
+body::before {
+  --tile: 280px;
+  --drift: 60s;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 23px 46px, var(--streak), transparent),
+    radial-gradient(1px 1px at 97px 13px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 97px 18px, var(--streak), transparent),
+    radial-gradient(1px 1px at 151px 88px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 151px 93px, var(--streak), transparent),
+    radial-gradient(1px 1px at 211px 31px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 211px 36px, var(--streak), transparent),
+    radial-gradient(1px 1px at 61px 132px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 61px 137px, var(--streak), transparent),
+    radial-gradient(1px 1px at 182px 167px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 182px 172px, var(--streak), transparent),
+    radial-gradient(1px 1px at 254px 121px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 254px 126px, var(--streak), transparent),
+    radial-gradient(1px 1px at 37px 214px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 37px 219px, var(--streak), transparent),
+    radial-gradient(1px 1px at 119px 236px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 119px 241px, var(--streak), transparent),
+    radial-gradient(1px 1px at 232px 251px, var(--star), transparent),
+    radial-gradient(0.75px 6px at 232px 256px, var(--streak), transparent);
+}
+
+/* Near layer: fewer, larger, brighter stars, faster, twinkling. */
+body::after {
+  --tile: 430px;
+  --drift: 30s;
+  background-image:
+    radial-gradient(1.5px 1.5px at 71px 59px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 71px 69px, var(--streak), transparent),
+    radial-gradient(1.5px 1.5px at 313px 104px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 313px 114px, var(--streak), transparent),
+    radial-gradient(2px 2px at 197px 211px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 197px 221px, var(--streak), transparent),
+    radial-gradient(1.5px 1.5px at 389px 297px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 389px 307px, var(--streak), transparent),
+    radial-gradient(1.5px 1.5px at 113px 344px, var(--star), transparent),
+    radial-gradient(0.75px 12px at 113px 354px, var(--streak), transparent),
+    radial-gradient(2px 2px at 271px 391px, var(--star-accent), transparent),
+    radial-gradient(0.75px 12px at 271px 401px, var(--streak), transparent);
+  animation:
+    star-drift var(--drift) linear infinite,
+    star-twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes star-drift {
+  from {
+    transform: rotate(var(--star-angle)) translateY(0);
+  }
+  to {
+    transform: rotate(var(--star-angle)) translateY(calc(-1 * var(--tile)));
+  }
+}
+
+@keyframes star-twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Header and footer ---------- */
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem clamp(1rem, 4vw, 2.5rem);
+  background: var(--header-bg);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 0.9rem;
+}
+
+.brand-name {
+  font-family: var(--brand);
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: var(--text-h);
+}
+
+.brand-tag {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.header-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.header-link {
+  font-family: var(--brand);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.header-link:hover {
+  color: var(--accent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* Phones: the logo and links can't share a row, so stack them, centred. */
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .brand {
+    justify-content: center;
+  }
+}
+
+.site-footer {
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
+
+h1,
+h2 {
+  font-family: var(--display);
+  color: var(--text-h);
+  line-height: 1.2;
+}
+
+.page-title {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0.5rem 0 0.25rem;
+}
+
+.banner {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 1rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.error {
+  color: var(--danger);
+}
+
+.back-link {
+  font-size: 0.9rem;
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Set list ---------- */
+
+.set-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.set-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.set-tile:hover,
+.card-tile:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px var(--glow);
+}
+
+.set-code {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  align-self: flex-start;
+  vertical-align: middle;
+}
+
+.set-name {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.set-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Set view ---------- */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.filters input,
+.filters select {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+}
+
+.filters input {
+  flex: 1 1 220px;
+}
+
+.result-count {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.card-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  height: 100%;
+  padding: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  transition:
+    border-color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.card-tile-name {
+  margin-top: 0.4rem;
+  font-weight: 600;
+  color: var(--text-h);
+  font-size: 0.9rem;
+}
+
+.card-tile-meta {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.empty-state {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ---------- Card art ---------- */
+
+.card-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7; /* standard trading card proportions */
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Placeholder frame, tinted by the card's colour. */
+.card-art-placeholder {
+  --tint: var(--accent);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--tint) 50%, var(--border));
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--tint) 35%, transparent), transparent 60%),
+    var(--bg);
+  font-size: 0.75rem;
+}
+
+.card-art-placeholder[data-color='red'] {
+  --tint: #f2716b;
+}
+.card-art-placeholder[data-color='blue'] {
+  --tint: #6ba8f2;
+}
+.card-art-placeholder[data-color='green'] {
+  --tint: #6bd19a;
+}
+.card-art-placeholder[data-color='yellow'] {
+  --tint: #f0c674;
+}
+
+.art-name {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--text-h);
+  line-height: 1.2;
+}
+
+.art-type {
+  color: var(--muted);
+}
+
+.art-cost,
+.art-power {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--bg);
+  background: var(--tint);
+}
+
+.art-cost {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.art-power {
+  bottom: 0.5rem;
+  right: 0.5rem;
+}
+
+.card-art-placeholder.large {
+  font-size: 1rem;
+  padding: 1rem;
+}
+
+/* ---------- Card detail ---------- */
+
+.card-detail {
+  width: min(720px, calc(100vw - 2rem));
+  padding: 1.5rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 0 48px var(--glow);
+}
+
+.card-detail::backdrop {
+  background: rgba(10, 10, 14, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.card-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.card-detail h2 {
+  margin: 0 0 1rem;
+  padding-right: 2rem; /* room for the close button */
+}
+
+.card-stats {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+}
+
+.card-stats div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-stats dt {
+  color: var(--muted);
+}
+
+.card-stats dd {
+  margin: 0;
+  color: var(--text-h);
+  text-align: right;
+}
+
+.placeholder-note {
+  font-size: 0.8rem;
+}
+
+.close-button {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: none;
+}
+
+.close-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 560px) {
+  .card-detail-body {
+    grid-template-columns: 1fr;
+  }
+  .card-detail-body .card-art {
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
