@@ -5,9 +5,9 @@ export type Expansion = {
   id: string
   name: string
   code: string // short set code shown on cards, e.g. "PH1"
-  releaseDate: string // ISO date, YYYY-MM-DD
+  releaseDate?: string // ISO date, YYYY-MM-DD; missing for unreleased sets
   cardCount: number
-  logo?: string // path inside public/, e.g. "images/foo.png"
+  logo?: string // a path inside public/ ("images/foo.png") or a full URL
 }
 
 export type Card = {
@@ -21,11 +21,15 @@ export type Card = {
   cost?: number
   power?: number
   imageUrl?: string
+  ram?: number
+  classification?: string // e.g. "Ganger, Ripperdoc"
+  rules?: string // card text; lines separated by \n
+  artist?: string
 }
 
 export type Catalogue = {
   generatedAt: string
-  source: 'placeholder' | 'vendortools'
+  source: 'vendortools'
   expansions: Expansion[]
   cards: Card[]
 }

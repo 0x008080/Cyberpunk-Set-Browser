@@ -20,7 +20,7 @@ export function SetView({ set, cards }: { set: Expansion; cards: Card[] }) {
         {set.name} <span className="set-code">{set.code}</span>
       </h1>
       <p className="muted">
-        Released {formatDate(set.releaseDate)} · {set.cardCount} cards
+        {set.releaseDate ? `Released ${formatDate(set.releaseDate)}` : 'Coming soon'} · {set.cardCount} cards
       </p>
 
       <div className="filters" role="search">

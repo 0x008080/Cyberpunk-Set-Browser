@@ -4,6 +4,7 @@ import type { Catalogue } from './catalogue/types'
 import { CardDetail } from './components/CardDetail'
 import { SetList } from './components/SetList'
 import { SetView } from './components/SetView'
+import { formatDate } from './format'
 import { href, useRoute } from './route'
 
 const REPO_URL = 'https://github.com/0x008080/Cyberpunk-Set-Browser'
@@ -43,9 +44,6 @@ function App() {
       </header>
 
       <main>
-        {catalogue?.source === 'placeholder' && (
-          <p className="banner">Showing placeholder data until the card API is connected.</p>
-        )}
         {error ? (
           <p className="error" role="alert">
             {error}
@@ -57,7 +55,10 @@ function App() {
         )}
       </main>
 
-      <footer className="site-footer">Unofficial fan project, not affiliated with the game’s publisher.</footer>
+      <footer className="site-footer">
+        <p>Unofficial fan project, not affiliated with the game’s publisher.</p>
+        {catalogue && <p>Card data updated {formatDate(catalogue.generatedAt.slice(0, 10))}.</p>}
+      </footer>
     </>
   )
 }

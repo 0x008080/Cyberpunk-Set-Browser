@@ -22,6 +22,9 @@ export function CardDetail({ card, set, onClose }: { card: Card; set: Expansion;
     ['Colour', card.color],
     ['Cost', card.cost],
     ['Power', card.power],
+    ['RAM', card.ram],
+    ['Classification', card.classification],
+    ['Artist', card.artist],
   ]
 
   return (
@@ -47,7 +50,8 @@ export function CardDetail({ card, set, onClose }: { card: Card; set: Expansion;
                 </div>
               ))}
           </dl>
-          <p className="muted placeholder-note">Pricing and descriptions aren’t included on the API’s free tier.</p>
+          {card.rules && <p className="card-rules">{card.rules}</p>}
+          <p className="muted placeholder-note">Pricing isn’t included on the API’s free tier.</p>
         </div>
       </div>
       <button className="close-button" aria-label="Close" onClick={() => dialog.current?.close()}>
