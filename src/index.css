@@ -384,6 +384,75 @@ main {
   flex: 1 1 220px;
 }
 
+/* Colour toggles: dim until pressed, then lit in their own colour. */
+.color-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.color-toggle {
+  --tint: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.color-toggle img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+
+.color-toggle[data-color='red'] {
+  --tint: #ff3b5c;
+}
+.color-toggle[data-color='blue'] {
+  --tint: #2fa8ff;
+}
+.color-toggle[data-color='green'] {
+  --tint: #39ff88;
+}
+.color-toggle[data-color='yellow'] {
+  --tint: #fcee0a;
+}
+
+.color-toggle:hover {
+  color: var(--text-h);
+}
+
+.color-toggle:hover img,
+.color-toggle[aria-pressed='true'] img {
+  opacity: 1;
+}
+
+.color-toggle[aria-pressed='true'] {
+  color: var(--tint);
+  border-color: var(--tint);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--tint) 45%, transparent);
+}
+
+.color-toggle:focus-visible {
+  outline: 1px solid var(--cyan);
+  outline-offset: 2px;
+}
+
 .result-count {
   margin-left: auto;
   font-family: var(--mono);
@@ -395,6 +464,21 @@ main {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 1rem;
+}
+
+/* Hovered cards pop out of the grid: bigger, lifted, and drawn above their
+   neighbours. Overrides the smaller lift from .glow-on-hover. */
+.card-grid > li {
+  position: relative;
+  transition:
+    filter 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card-grid > li:hover,
+.card-grid > li:focus-within {
+  z-index: 1;
+  transform: translateY(-6px) scale(1.08);
 }
 
 .card-tile {
@@ -586,10 +670,6 @@ main {
   line-height: 1.5;
 }
 
-.placeholder-note {
-  font-size: 0.8rem;
-}
-
 .close-button {
   position: absolute;
   top: 1rem;
@@ -623,5 +703,11 @@ main {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+
+  /* Keep the glow, skip the pop-out. */
+  .card-grid > li:hover,
+  .card-grid > li:focus-within {
+    transform: none;
   }
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { distinct, filterCards, NO_FILTERS, sortByNumber, type CardFilters } from '../catalogue/filter'
+import { colorsIn, distinct, filterCards, NO_FILTERS, sortByNumber, type CardFilters } from '../catalogue/filter'
 import type { Card, Expansion } from '../catalogue/types'
 import { formatDate } from '../format'
 import { href } from '../route'
@@ -38,6 +38,7 @@ export function SetView({ set, cards }: { set: Expansion; cards: Card[] }) {
           options={distinct(cards, 'rarity')}
           onChange={(rarity) => update({ rarity })}
         />
+        <ColorToggles options={colorsIn(cards)} selected={filters.colors} onChange={(colors) => update({ colors })} />
         <span className="muted result-count" aria-live="polite">
           {shown.length} of {cards.length}
         </span>
@@ -61,6 +62,37 @@ export function SetView({ set, cards }: { set: Expansion; cards: Card[] }) {
         <p className="empty-state">No cards match those filters.</p>
       )}
     </section>
+  )
+}
+
+// One toggle button per colour in the set; several can be on at once.
+function ColorToggles({
+  options,
+  selected,
+  onChange,
+}: {
+  options: string[]
+  selected: string[]
+  onChange: (colors: string[]) => void
+}) {
+  const toggle = (color: string) =>
+    onChange(selected.includes(color) ? selected.filter((c) => c !== color) : [...selected, color])
+  return (
+    <div className="color-toggles" role="group" aria-label="Colour">
+      {options.map((color) => (
+        <button
+          key={color}
+          type="button"
+          className="color-toggle"
+          data-color={color.toLowerCase()}
+          aria-pressed={selected.includes(color)}
+          onClick={() => toggle(color)}
+        >
+          <img src={`${import.meta.env.BASE_URL}images/Colors_${color}.png`} alt="" />
+          {color}
+        </button>
+      ))}
+    </div>
   )
 }
 
