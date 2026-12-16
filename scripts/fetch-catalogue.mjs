@@ -28,7 +28,7 @@ const BASE = 'https://api.vendortools.net/v1/cyberpunk-tcg'
 const MIN_GAP_MS = 2100 // stay just under 30 calls/minute
 // VendorTools asks apps to name themselves and their site, so they can tell
 // our calls apart from anyone misusing the key.
-const USER_AGENT = 'CyberpunkSetBrowser/0.1 (+https://0x008080.github.io/Cyberpunk-Set-Browser/)'
+const USER_AGENT = 'CyberpunkSetBrowser/0.1 (+https://cyber.beyondbytecode.com/)'
 
 const key = process.env.VENDORTOOLS_API_KEY
 const secret = process.env.VENDORTOOLS_API_SECRET
