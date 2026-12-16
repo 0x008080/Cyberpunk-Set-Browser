@@ -8,8 +8,7 @@ import { formatDate } from './format'
 import { href, useRoute } from './route'
 
 const REPO_URL = 'https://github.com/0x008080/Cyberpunk-Set-Browser'
-// TODO: replace with the portfolio's URL once it's deployed.
-const PORTFOLIO_URL = '#'
+const PORTFOLIO_URL = 'https://0x008080.github.io/BeyondBytecode/'
 
 function App() {
   const route = useRoute()
