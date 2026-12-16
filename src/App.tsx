@@ -8,7 +8,7 @@ import { formatDate } from './format'
 import { href, useRoute } from './route'
 
 const REPO_URL = 'https://github.com/0x008080/Cyberpunk-Set-Browser'
-const PORTFOLIO_URL = 'https://0x008080.github.io/BeyondBytecode/'
+const PORTFOLIO_URL = 'https://beyondbytecode.com/'
 
 function App() {
   const route = useRoute()
